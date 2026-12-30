@@ -60,6 +60,10 @@ footer{text-align:center;padding:20px;font-size:14px}
 <div class="menurow"><span>Pink &amp; Blue</span><span class="price">€4,50</span></div>
 <h3>MANGO SPECIAL</h3>
 <div class="menurow"><span>Mango Special</span><span class="price">€3,00</span></div>
+<h3>WARME DRANKEN</h3>
+<div class="menurow"><span>Warme chocolademelk</span><span class="price">€3,00</span></div>
+<div class="menurow"><span>Slagroom bij warme chocolademelk</span><span class="price">+€0,50</span></div>
+<div class="menurow"><span>Atay to go</span><span class="price">€2,00</span></div>
 <h3>Extra's</h3>
 <div class="menurow"><span>XL-beker (alleen bij koude drankjes)</span><span class="price">+€0,70</span></div>
 <div class="menurow"><span>Bezorgen (Leiden e.o.)</span><span class="price">€2,50</span></div>
@@ -78,19 +82,23 @@ footer{text-align:center;padding:20px;font-size:14px}
 <div>
 <label for="product">Drankje</label>
 <select id="product">
-<option value="Aardbei Matcha|5">Aardbei Matcha – €5,00</option>
-<option value="Mango Matcha|5">Mango Matcha – €5,00</option>
-<option value="Framboos Matcha|5">Framboos Matcha – €5,00</option>
-<option value="Blauwe bes Matcha|5">Blauwe bes Matcha – €5,00</option>
-<option value="Classic Mojito|4">Classic Mojito – €4,00</option>
-<option value="Aardbei Mojito|4">Aardbei Mojito – €4,00</option>
-<option value="Pink & Blue Mojito|4.5">Pink &amp; Blue Mojito – €4,50</option>
+<option value="Matcha Aardbei|5">Matcha Aardbei – €5,00</option>
+<option value="Matcha Mango|5">Matcha Mango – €5,00</option>
+<option value="Matcha Framboos|5">Matcha Framboos – €5,00</option>
+<option value="Matcha Blauwe bes|5">Matcha Blauwe bes – €5,00</option>
+<option value="Mojito Classic|4">Mojito Classic – €4,00</option>
+<option value="Mojito Aardbei|4">Mojito Aardbei – €4,00</option>
+<option value="Mojito Pink & Blue|4.5">Mojito Pink &amp; Blue – €4,50</option>
 <option value="Mango Special|3">Mango Special – €3,00</option>
+<option value="hot chocolate|3">Warme chocolademelk – €3,00</option>
+<option value="Atay to go|2">Atay to go – €2,00</option>
 </select>
 <label for="milk">Melksoort (kies bij matcha)</label>
-<select id="milk"><option value="" selected disabled>Kies je melksoort</option><option value="Karamelmelk|0.5">Karamelmelk + €0,50</option><option value="Kokosmelk|0">Kokosmelk – gratis</option><option value="Havermelk|0">Havermelk – gratis</option><option value="Vanille melk|0">Vanille melk – gratis</option></select>
+<select id="milk"><option value="" selected disabled>Kies je melksoort</option><option value="Karamelmelk|0.5">Karamelmelk + €0,50</option><option value="Kokosmelk|0">Kokosmelk – gratis</option><option value="Havermelk|0">Havermelk – gratis</option><option value="Vanillemelk|0">Vanillemelk – gratis</option></select>
 <label for="syrup">Siroop bij matcha (optioneel)</label>
 <select id="syrup"><option value="Geen siroop|0">Geen siroop</option><option value="Vanillesiroop|0.5">Vanillesiroop + €0,50</option><option value="Karamelsiroop|0.5">Karamelsiroop + €0,50</option></select>
+<label for="cream">Slagroom (alleen bij warme chocolademelk)</label>
+<select id="cream"><option value="Geen slagroom|0">Geen slagroom</option><option value="Slagroom|0.5">Slagroom + €0,50</option></select>
 </div><div>
 <label for="size">Formaat (alleen bij koude drankjes)</label>
 <select id="size"><option value="Normaal|0">Normaal</option><option value="XL-beker|0.7">XL-beker + €0,70</option></select>
@@ -107,7 +115,7 @@ footer{text-align:center;padding:20px;font-size:14px}
 <label for="name">Naam</label><input id="name" autocomplete="name" placeholder="Je naam">
 <label for="contact">Telefoonnummer of Instagram</label><input id="contact" placeholder="Hoe kunnen we je bereiken?">
 <label for="method">Ophalen of bezorgen?</label>
-<select id="method"><option value="Afhalen in Leiderdorp">Afhalen in Leiderdorp – gratis</option><option value="Bezorgen – €2,50">Bezorgen – €2,50 (Leiden e.o.)</option></select>
+<select id="method"><option value="afhalen">Afhalen in Leiderdorp – gratis</option><option value="bezorgen">Bezorgen (Leiden e.o.) – €2,50</option></select>
 <div id="addressWrap"><label for="address">Adres (alleen nodig bij bezorgen)</label><input id="address" autocomplete="street-address" placeholder="Straat, huisnummer, postcode en woonplaats"><p class="small">Vul je adres in als je wilt laten bezorgen. Bij afhalen mag je dit veld leeg laten.</p></div>
 <label for="day">Gewenste dag</label><select id="day"><option>Maandag</option><option>Dinsdag</option><option>Woensdag</option><option>Donderdag</option><option>Vrijdag</option><option>Zaterdag</option><option>Zondag</option></select>
 <label for="time">Gewenste tijd</label><input id="time" type="time">
@@ -117,11 +125,11 @@ footer{text-align:center;padding:20px;font-size:14px}
 
 <section class="step" id="step3" hidden>
 <h2>Stap 3 – Controleer je bestelling</h2>
-<p class="small">Controleer hieronder of alles klopt voordat je je bestelverzoek downloadt.</p>
+<p class="small">Controleer hieronder of alles klopt voordat je je bestelling plaatst.</p>
 <div id="reviewSummary" class="notice small"></div>
-<p class="notice small">Dit is een bestelverzoek. Na het downloaden moet je het bestand zelf versturen via Instagram of een ander afgesproken contactkanaal. Je bestelling is pas bevestigd als je een reactie hebt ontvangen. Betalen doe je bij ophalen of bezorgen.</p>
-<button id="downloadOrderButton" type="button">Bestelverzoek downloaden</button>
-<div id="orderSentNotice" class="notice small" role="status" aria-live="polite" hidden>Je bestelverzoek is gedownload. Verstuur het bestand nog via Instagram of een ander afgesproken contactkanaal.</div>
+<p class="notice small">Na het plaatsen wordt je bestelling rechtstreeks opgeslagen. Je ontvangt op deze pagina een melding dat je bestelling is ontvangen. Betalen doe je bij ophalen of bezorgen.</p>
+<button id="downloadOrderButton" type="button">Bestelling plaatsen</button>
+<div id="orderSentNotice" class="notice small" role="status" aria-live="polite" hidden></div>
 <div class="step-actions"><button class="secondary" id="backToDetails" type="button">← Gegevens wijzigen</button></div>
 </section>
 
@@ -152,63 +160,75 @@ footer{text-align:center;padding:20px;font-size:14px}
 </section>
 </main>
 <footer>♡ MATCHA BY AÏCHA · made with love ♡</footer>
-<script>
+<script> 
+const SUPABASE_FUNCTION_URL = 'https://iawgbhaupgihzseyctns.supabase.co/functions/v1/plaats-bestelling';
+// Vul hier je Supabase Publishable key in (niet je secret/service_role key).
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_IULK_uXJufYX7fi6MkWFIg_28WvBHcE';
 const cart=[];
-const euro=n=>'€'+n.toFixed(2).replace('.',',');
+const euro=n=>'€'+Number(n).toFixed(2).replace('.',',');
+function isMatcha(name){return name.startsWith('Matcha ');}
+function isChocolate(name){return name==='hot chocolate';}
+function isCold(name){return !isChocolate(name) && name!=='Atay to go';}
 function addItem(){
  const [name,base]=document.getElementById('product').value.split('|');
  const milkChoice=document.getElementById('milk').value;
- const [milk,milkPrice]=milkChoice ? milkChoice.split('|') : ['Geen melkkeuze','0'];
+ const [milk,milkPrice]=milkChoice ? milkChoice.split('|') : ['','0'];
  const [syrup,syrupPrice]=document.getElementById('syrup').value.split('|');
+ const [cream,creamPrice]=document.getElementById('cream').value.split('|');
  const [size,sizePrice]=document.getElementById('size').value.split('|');
  const qty=Math.max(1,Math.min(20,parseInt(document.getElementById('qty').value)||1));
- const isMatcha=name.includes('Matcha');
- if(isMatcha && !milkChoice){alert('Kies eerst een melksoort voor je matcha.');return;}
- const extras=[isMatcha&&milkPrice!=='0'?milk:null,isMatcha&&syrupPrice!=='0'?syrup:null,sizePrice!=='0'?size:null].filter(Boolean);
- const unit=Number(base)+(isMatcha?Number(milkPrice)+Number(syrupPrice):0)+Number(sizePrice);
- cart.push({name,extras,qty,unit});
+ const matcha=isMatcha(name), chocolate=isChocolate(name), cold=isCold(name);
+ if(matcha && !milkChoice){alert('Kies eerst een melksoort voor je matcha.');return;}
+ if(!matcha && milkChoice){document.getElementById('milk').selectedIndex=0;}
+ const options=[];
+ if(matcha){if(milk)options.push(milk);if(syrup!=='Geen siroop')options.push(syrup);}
+ if(chocolate && cream!=='Geen slagroom')options.push(cream);
+ const extras=[...options];
+ if(cold && sizePrice!=='0')extras.push(size);
+ const unit=Number(base)+(matcha?Number(milkPrice)+Number(syrupPrice):0)+(chocolate?Number(creamPrice):0)+(cold?Number(sizePrice):0);
+ cart.push({name,options,extras,qty,unit,includeXL:cold && sizePrice!=='0'});
  renderCart();
 }
 function renderCart(){
  const el=document.getElementById('cart');
  if(!cart.length){el.innerHTML='<p class="small">Je winkelmandje is nog leeg.</p>';document.getElementById('total').textContent='Totaal: €0,00';return;}
- el.innerHTML=cart.map((x,i)=>`<div class="cartline"><div><strong>${x.qty} × ${x.name}</strong><div class="small">${x.extras.join(', ')||'Geen extra’s'} · ${euro(x.unit)} per stuk</div></div><div>${euro(x.qty*x.unit)} <button class="remove" type="button" data-remove-item="${i}">Verwijder</button></div></div>`).join('');
- document.getElementById('total').textContent='Totaal: '+euro(cart.reduce((s,x)=>s+x.qty*x.unit,0)+(document.getElementById('method').value.startsWith('Bezorgen')?2.5:0));
+ el.innerHTML=cart.map((x,i)=>`<div class="cartline"><div><strong>${x.qty} × ${escapeHtml(displayName(x.name))}</strong><div class="small">${x.extras.map(escapeHtml).join(', ')||'Geen extra’s'} · ${euro(x.unit)} per stuk</div></div><div>${euro(x.qty*x.unit)} <button class="remove" type="button" data-remove-item="${i}">Verwijder</button></div></div>`).join('');
+ document.getElementById('total').textContent='Totaal: '+euro(cart.reduce((s,x)=>s+x.qty*x.unit,0)+(document.getElementById('method').value==='bezorgen'?2.5:0));
 }
+function displayName(name){return name==='hot chocolate'?'Warme chocolademelk':name;}
 function removeItem(i){cart.splice(i,1);renderCart();}
-function toggleAddress(){const delivery=document.getElementById('method').value.startsWith('Bezorgen');document.getElementById('address').required=delivery;renderCart();}
-function showStep(n){
- [1,2,3].forEach(i=>{document.getElementById('step'+i).hidden=i!==n;document.getElementById('pill'+i).classList.toggle('active',i===n);});
- document.querySelector('.steps').scrollIntoView({behavior:'smooth',block:'start'});
-}
+function toggleAddress(){const delivery=document.getElementById('method').value==='bezorgen';document.getElementById('address').required=delivery;document.getElementById('addressWrap').style.display=delivery?'block':'none';renderCart();}
+function showStep(n){[1,2,3].forEach(i=>{document.getElementById('step'+i).hidden=i!==n;document.getElementById('pill'+i).classList.toggle('active',i===n);});document.querySelector('.steps').scrollIntoView({behavior:'smooth',block:'start'});}
 function goToDetails(){if(!cart.length){alert('Voeg eerst een drankje toe aan je bestelling.');return;}showStep(2);}
 function goToReview(){
  const name=document.getElementById('name').value.trim(),contact=document.getElementById('contact').value.trim();
  const method=document.getElementById('method').value,address=document.getElementById('address').value.trim();
  if(!name||!contact){alert('Vul je naam en telefoonnummer of Instagram in.');return;}
- if(method.startsWith('Bezorgen')&&!address){alert('Vul je bezorgadres in.');return;}
- const subtotal=cart.reduce((s,x)=>s+x.qty*x.unit,0),delivery=method.startsWith('Bezorgen')?2.5:0;
- const products=cart.map(x=>`<div><strong>${x.qty} × ${x.name}</strong> – ${euro(x.qty*x.unit)}<br><span>${x.extras.join(', ')||'Geen extra’s'}</span></div>`).join('<hr>');
- document.getElementById('reviewSummary').innerHTML=`${products}<hr><strong>Subtotaal: ${euro(subtotal)}</strong><br>Bezorgkosten: ${euro(delivery)}<br><strong>Totaal: ${euro(subtotal+delivery)}</strong><hr><strong>Naam:</strong> ${escapeHtml(name)}<br><strong>Contact:</strong> ${escapeHtml(contact)}<br><strong>Ophalen/bezorgen:</strong> ${escapeHtml(method)}<br>${address?'<strong>Adres:</strong> '+escapeHtml(address)+'<br>':''}<strong>Dag:</strong> ${escapeHtml(document.getElementById('day').value)}<br><strong>Tijd:</strong> ${escapeHtml(document.getElementById('time').value||'Nog af te spreken')}<br><strong>Opmerking:</strong> ${escapeHtml(document.getElementById('notes').value||'-')}`;
+ if(method==='bezorgen'&&!address){alert('Vul je bezorgadres in.');return;}
+ const subtotal=cart.reduce((s,x)=>s+x.qty*x.unit,0),delivery=method==='bezorgen'?2.5:0;
+ const products=cart.map(x=>`<div><strong>${x.qty} × ${escapeHtml(displayName(x.name))}</strong> – ${euro(x.qty*x.unit)}<br><span>${x.extras.map(escapeHtml).join(', ')||'Geen extra’s'}</span></div>`).join('<hr>');
+ document.getElementById('reviewSummary').innerHTML=`${products}<hr><strong>Subtotaal: ${euro(subtotal)}</strong><br>Bezorgkosten: ${euro(delivery)}<br><strong>Totaal: ${euro(subtotal+delivery)}</strong><hr><strong>Naam:</strong> ${escapeHtml(name)}<br><strong>Contact:</strong> ${escapeHtml(contact)}<br><strong>Ophalen/bezorgen:</strong> ${escapeHtml(method==='bezorgen'?'Bezorgen (Leiden e.o.)':'Afhalen in Leiderdorp')}<br>${address?'<strong>Adres:</strong> '+escapeHtml(address)+'<br>':''}<strong>Dag:</strong> ${escapeHtml(document.getElementById('day').value)}<br><strong>Tijd:</strong> ${escapeHtml(document.getElementById('time').value||'Nog af te spreken')}<br><strong>Opmerking:</strong> ${escapeHtml(document.getElementById('notes').value||'-')}`;
  showStep(3);
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function downloadOrder(){
+async function downloadOrder(){
  if(!cart.length){alert('Je winkelmandje is leeg.');showStep(1);return;}
- const name=document.getElementById('name').value.trim(),contact=document.getElementById('contact').value.trim();
- const method=document.getElementById('method').value,address=document.getElementById('address').value.trim();
- const subtotal=cart.reduce((s,x)=>s+x.qty*x.unit,0),delivery=method.startsWith('Bezorgen')?2.5:0;
- const lines=['BESTELVERZOEK – MATCHA BY AÏCHA','',...cart.map(x=>`${x.qty} x ${x.name}${x.extras.length?' ('+x.extras.join(', ')+')':''} – ${euro(x.qty*x.unit)}`),'',`Subtotaal: ${euro(subtotal)}`,`Bezorgkosten: ${euro(delivery)}`,`Totaal: ${euro(subtotal+delivery)}`,'',`Naam: ${name}`,`Contact: ${contact}`,`Ophalen/bezorgen: ${method}`,...(address?[`Adres: ${address}`]:[]),`Dag: ${document.getElementById('day').value}`,`Tijd: ${document.getElementById('time').value||'Nog af te spreken'}`,`Opmerking: ${document.getElementById('notes').value||'-'}`,'','Dit is een bestelverzoek en nog geen bevestigde bestelling.'];
- alert('Let op! Wil je je bestelling annuleren? Annuleren kan alleen telefonisch via 06 83519349.');
- const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bestelverzoek-matcha-by-aicha.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
- document.getElementById('orderSentNotice').hidden=false;
+ if(SUPABASE_PUBLISHABLE_KEY==='VUL_HIER_JE_SUPABASE_PUBLISHABLE_KEY_IN'){alert('De website moet nog gekoppeld worden met de Supabase Publishable key.');return;}
+ const button=document.getElementById('downloadOrderButton'),notice=document.getElementById('orderSentNotice');
+ button.disabled=true;button.textContent='Bestelling wordt geplaatst…';notice.hidden=true;
+ const method=document.getElementById('method').value;
+ const items=[];
+ for(const x of cart){items.push({productnaam:x.name,aantal:x.qty,opties:x.options});if(x.includeXL)items.push({productnaam:'XL-beker',aantal:x.qty,opties:[]});}
+ const payload={klantnaam:document.getElementById('name').value.trim(),telefoon_of_instagram:document.getElementById('contact').value.trim(),afhaal_of_bezorging:method,adres:document.getElementById('address').value.trim(),gewenste_dag:document.getElementById('day').value,gewenste_tijd:document.getElementById('time').value,opmerking:document.getElementById('notes').value.trim(),items};
+ try{
+  const response=await fetch(SUPABASE_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify(payload)});
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.error||'De bestelling kon niet worden geplaatst.');
+  notice.textContent=`${result.bericht} Bestelnummer: ${result.bestelling_id}. Totaal: ${euro(result.totaal)}. Je kunt nu contact opnemen via Instagram als je nog iets wilt afstemmen.`;
+  notice.hidden=false;button.textContent='Bestelling ontvangen';
+ }catch(error){notice.textContent='Je bestelling is niet bevestigd: '+(error.message||'Er ging iets mis. Probeer het opnieuw of neem contact op via Instagram.');notice.hidden=false;button.textContent='Opnieuw proberen';button.disabled=false;}
 }
-function startNewOrder(){
- cart.length=0;renderCart();
- ['name','contact','address','time','notes'].forEach(id=>document.getElementById(id).value='');
- document.getElementById('product').selectedIndex=0;document.getElementById('milk').selectedIndex=0;document.getElementById('syrup').selectedIndex=0;document.getElementById('size').selectedIndex=0;document.getElementById('qty').value=1;document.getElementById('method').selectedIndex=0;document.getElementById('day').selectedIndex=0;
- document.getElementById('orderSentNotice').hidden=true;toggleAddress();showStep(1);
-}
+function startNewOrder(){cart.length=0;renderCart();['name','contact','address','time','notes'].forEach(id=>document.getElementById(id).value='');['product','milk','syrup','cream','size','method','day'].forEach(id=>document.getElementById(id).selectedIndex=0);document.getElementById('qty').value=1;document.getElementById('orderSentNotice').hidden=true;const button=document.getElementById('downloadOrderButton');button.disabled=false;button.textContent='Bestelling plaatsen';toggleAddress();showStep(1);}
 document.getElementById('addItemButton').addEventListener('click',addItem);
 document.getElementById('toDetailsButton').addEventListener('click',goToDetails);
 document.getElementById('backToProducts').addEventListener('click',()=>showStep(1));
@@ -217,6 +237,16 @@ document.getElementById('backToDetails').addEventListener('click',()=>showStep(2
 document.getElementById('downloadOrderButton').addEventListener('click',downloadOrder);
 document.getElementById('method').addEventListener('change',toggleAddress);
 document.getElementById('cart').addEventListener('click',function(event){const button=event.target.closest('[data-remove-item]');if(button)removeItem(Number(button.dataset.removeItem));});
+// Verberg opties die niet bij het gekozen drankje horen.
+document.getElementById('product').addEventListener('change',()=>{
+ const name=document.getElementById('product').value.split('|')[0],matcha=isMatcha(name),chocolate=isChocolate(name),cold=isCold(name);
+ document.getElementById('milk').disabled=!matcha;document.getElementById('syrup').disabled=!matcha;document.getElementById('cream').disabled=!chocolate;document.getElementById('size').disabled=!cold;
+ if(!matcha)document.getElementById('milk').selectedIndex=0;
+ if(!matcha)document.getElementById('syrup').selectedIndex=0;
+ if(!chocolate)document.getElementById('cream').selectedIndex=0;
+ if(!cold)document.getElementById('size').selectedIndex=0;
+});
+document.getElementById('product').dispatchEvent(new Event('change'));
 toggleAddress();
 </script>
 </body></html>
