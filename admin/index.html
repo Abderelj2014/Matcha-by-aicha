@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matcha by Aïcha | Beheer</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8f4;color:#49352f;font-family:Arial,sans-serif}
+header{background:#efd5d0;padding:25px;text-align:center}
+h1,h2{font-family:Georgia,serif}
+main{max-width:950px;margin:25px auto;padding:12px}
+.card{background:white;border-radius:16px;padding:20px;margin:15px 0;box-shadow:0 2px 12px #0000000c}
+input:not([type=checkbox]),textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #dfc7c0;border-radius:9px;font:inherit}
+input[type=checkbox]{width:auto}
+button{border:0;border-radius:9px;padding:11px 15px;margin:4px;background:#a86f68;color:white;cursor:pointer}
+.secondary{background:#eadbd6;color:#49352f}
+.danger{background:#a94442}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}
+nav button{flex:1}
+.item{border-top:1px solid #eee;padding:14px 0}
+.small{color:#806e68;font-size:13px}
+.hidden{display:none!important}
+.status{font-weight:bold;color:#98645d}
+#melding{padding:12px;border-radius:8px;margin:10px 0}
+@media(max-width:600px){main{padding:8px}.card{padding:14px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Matcha by Aïcha</h1>
+<p>Beheerderspaneel 🌸</p>
+</header>
+
+<main>
+<section id="login" class="card">
+<h2>Inloggen</h2>
+<p>Log in met je beheerdersaccount.</p>
+<label>E-mailadres</label>
+<input id="email" type="email" autocomplete="username">
+<label>Wachtwoord</label>
+<input id="password" type="password" autocomplete="current-password">
+<button id="loginButton" onclick="login()">Inloggen</button>
+<p id="loginError"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="card">
+Ingelogd als: <strong id="account"></strong>
+<button class="secondary" onclick="logout()">Uitloggen</button>
+</div>
+
+<nav>
+<button onclick="showTab('orders')">Bestellingen</button>
+<button onclick="showTab('products')">Producten</button>
+<button onclick="showTab('messages')">Berichten</button>
+</nav>
+
+<div id="melding" class="hidden"></div>
+
+<section id="orders" class="card">
+<h2>Bestellingen</h2>
+<button onclick="loadOrders()">Vernieuwen</button>
+<div id="ordersList">Laden...</div>
+</section>
+
+<section id="products" class="card hidden">
+<h2>Producten beheren</h2>
+<h3 id="productFormTitle">Nieuw product toevoegen</h3>
+
+<form id="productForm">
+<input type="hidden" id="productId">
+
+<label>Productnaam</label>
+<input id="productName" required>
+
+<label>Categorie</label>
+<input id="productCategory" required>
+
+<label>Prijs in euro</label>
+<input id="productPrice" type="number" min="0" step="0.01" required>
+
+<label>Beschrijving</label>
+<textarea id="productDescription"></textarea>
+
+<label>Foto-URL</label>
+<input id="productPhoto" type="url">
+
+<label>
+<input id="productAvailable" type="checkbox" checked>
+ Beschikbaar
+</label>
+<br>
+<button type="submit">Product opslaan</button>
+<button type="button" class="secondary" onclick="resetProductForm()">Annuleren</button>
+</form>
+
+<hr>
+<h3>Bestaande producten</h3>
+<div id="productsList">Laden...</div>
+</section>
+
+<section id="messages" class="card hidden">
+<h2>Berichten beheren</h2>
+
+<form id="messageForm">
+<input type="hidden" id="messageId">
+
+<label>Titel</label>
+<input id="messageTitle" required>
+
+<label>Bericht</label>
+<textarea id="messageContent" required></textarea>
+
+<label>
+<input id="messageActive" type="checkbox" checked>
+ Zichtbaar op de website
+</label>
+<br>
+<button type="submit">Bericht opslaan</button>
+<button type="button" class="secondary" onclick="resetMessageForm()">Annuleren</button>
+</form>
+
+<hr>
+<h3>Bestaande berichten</h3>
+<div id="messagesList">Laden...</div>
+</section>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://iawgbhaupgihzseyctns.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_IULK_uXJufYX7fi6MkWFIg_28WvBHcE";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let currentUser = null;
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function notice(message, error=false) {
+  const el=document.getElementById("melding");
+  el.textContent=message;
+  el.style.background=error?"#f8dddd":"#e4f2e4";
+  el.classList.remove("hidden");
+}
+
+async function login() {
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const button=document.getElementById("loginButton");
+
+  button.disabled=true;
+  document.getElementById("loginError").textContent="Bezig met inloggen...";
+
+  const {error}=await db.auth.signInWithPassword({email,password});
+
+  button.disabled=false;
+
+  if(error) {
+    document.getElementById("loginError").textContent=error.message;
+    return;
+  }
+
+  await checkAdmin();
+}
+
+async function logout() {
+  await db.auth.signOut();
+  currentUser=null;
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("password").value="";
+}
+
+async function checkAdmin() {
+  const {data:{user}}=await db.auth.getUser();
+
+  if(!user) {
+    document.getElementById("login").classList.remove("hidden");
+    document.getElementById("dashboard").classList.add("hidden");
+    return;
+  }
+
+  const {data,error}=await db
+    .from("beheerders")
+    .select("gebruiker_id")
+    .eq("gebruiker_id",user.id)
+    .maybeSingle();
+
+  if(error || !data) {
+    await db.auth.signOut();
+    document.getElementById("loginError").textContent=
+      "Dit account heeft geen beheerderstoegang.";
+    return;
+  }
+
+  currentUser=user;
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("account").textContent=user.email;
+
+  await loadOrders();
+}
+
+function showTab(tab) {
+  ["orders","products","messages"].forEach(id=>{
+    document.getElementById(id).classList.toggle("hidden",id!==tab);
+  });
+
+  if(tab==="orders") loadOrders();
+  if(tab==="products") loadProducts();
+  if(tab==="messages") loadMessages();
+}
+
+async function loadOrders() {
+  const el=document.getElementById("ordersList");
+  el.textContent="Bestellingen laden...";
+
+  const {data:orders,error}=await db
+    .from("bestellingen")
+    .select("*")
+    .order("aangemaakt_op",{ascending:false});
+
+  if(error) {
+    el.textContent=error.message;
+    return;
+  }
+
+  if(!orders.length) {
+    el.textContent="Er zijn nog geen bestellingen.";
+    return;
+  }
+
+  const ids=orders.map(o=>o.id);
+
+  const {data:lines,error:lineError}=await db
+    .from("bestelregels")
+    .select("*")
+    .in("bestelling_id",ids);
+
+  if(lineError) {
+    el.textContent=lineError.message;
+    return;
+  }
+
+  el.innerHTML=orders.map(o=>{
+    const details=(lines||[]).filter(l=>l.bestelling_id===o.id);
+
+    return `
+    <div class="item">
+      <h3>Bestelling – ${safe(o.klantnaam)}</h3>
+      <p class="status">Status: ${safe(o.status)}</p>
+      <p>Contact: ${safe(o.telefoon_of_instagram)}</p>
+      <p>Type: ${safe(o.afhaal_of_bezorging)}</p>
+      <p>Adres: ${safe(o.adres)}</p>
+      <p>Dag en tijd: ${safe(o.gewenste_dag)} – ${safe(o.gewenste_tijd)}</p>
+      <p>Opmerking: ${safe(o.opmerking)}</p>
+      <strong>Producten:</strong>
+      ${details.map(l=>`
+        <p>${safe(l.aantal)} × ${safe(l.productnaam)}
+        – €${Number(l.prijs_per_stuk).toFixed(2)}
+        <br><span class="small">${safe(JSON.stringify(l.opties||[]))}</span></p>
+      `).join("")}
+      <p><strong>Totaal: €${Number(o.totaal).toFixed(2)}</strong></p>
+      <button onclick="changeStatus('${o.id}','geaccepteerd')">Accepteren</button>
+      <button class="danger" onclick="changeStatus('${o.id}','geweigerd')">Weigeren</button>
+      <button class="secondary" onclick="changeStatus('${o.id}','afgerond')">Afronden</button>
+    </div>`;
+  }).join("");
+}
+
+async function changeStatus(id,status) {
+  const {error}=await db
+    .from("bestellingen")
+    .update({status})
+    .eq("id",id);
+
+  if(error) {
+    notice(error.message,true);
+    return;
+  }
+
+  notice("Bestelling bijgewerkt.");
+  await loadOrders();
+}
+
+async function loadProducts() {
+  const el=document.getElementById("productsList");
+  el.textContent="Producten laden...";
+
+  const {data,error}=await db
+    .from("producten")
+    .select("*")
+    .order("naam");
+
+  if(error) {
+    el.textContent=error.message;
+    return;
+  }
+
+  el.innerHTML=data.map(p=>`
+    <div class="item">
+      <strong>${safe(p.naam)}</strong>
+      – €${Number(p.prijs).toFixed(2)}
+      <p class="small">
+        ${safe(p.categorie)} ·
+        ${p.beschikbaar?"Beschikbaar":"Niet beschikbaar"}
+      </p>
+      <button onclick="editProduct('${p.id}')">Bewerken</button>
+      <button class="danger" onclick="deleteProduct('${p.id}')">Verwijderen</button>
+    </div>
+  `).join("") || "Nog geen producten.";
+}
+
+async function editProduct(id) {
+  const {data,error}=await db
+    .from("producten")
+    .select("*")
+    .eq("id",id)
+    .single();
+
+  if(error) {
+    notice(error.message,true);
+    return;
+  }
+
+  document.getElementById("productId").value=data.id;
+  document.getElementById("productName").value=data.naam||"";
+  document.getElementById("productCategory").value=data.categorie||"";
+  document.getElementById("productPrice").value=data.prijs;
+  document.getElementById("productDescription").value=data.beschrijving||"";
+  document.getElementById("productPhoto").value=data.foto_url||"";
+  document.getElementById("productAvailable").checked=data.beschikbaar;
+
+  document.getElementById("productFormTitle").textContent="Product aanpassen";
+  window.scrollTo(0,0);
+}
+
+function resetProductForm() {
+  document.getElementById("productForm").reset();
+  document.getElementById("productId").value="";
+  document.getElementById("productAvailable").checked=true;
+  document.getElementById("productFormTitle").textContent="Nieuw product toevoegen";
+}
+
+document.getElementById("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const id=document.getElementById("productId").value;
+
+  const product={
+    naam:document.getElementById("productName").value.trim(),
+    categorie:document.getElementById("productCategory").value.trim(),
+    prijs:Number(document.getElementById("productPrice").value),
+    beschrijving:document.getElementById("productDescription").value.trim(),
+    foto_url:document.getElementById("productPhoto").value.trim()||null,
+    beschikbaar:document.getElementById("productAvailable").checked
+  };
+
+  let result;
+
+  if(id) {
+    result=await db.from("producten").update(product).eq("id",id);
+  } else {
+    product.id=crypto.randomUUID();
+    result=await db.from("producten").insert(product);
+  }
+
+  if(result.error) {
+    notice(result.error.message,true);
+    return;
+  }
+
+  notice("Product opgeslagen.");
+  resetProductForm();
+  await loadProducts();
+});
+
+async function deleteProduct(id) {
+  if(!confirm("Weet je zeker dat je dit product wilt verwijderen?")) return;
+
+  const {error}=await db
+    .from("producten")
+    .delete()
+    .eq("id",id);
+
+  if(error) {
+    notice(error.message,true);
+    return;
+  }
+
+  notice("Product verwijderd.");
+  await loadProducts();
+}
+
+async function loadMessages() {
+  const el=document.getElementById("messagesList");
+  el.textContent="Berichten laden...";
+
+  const {data,error}=await db
+    .from("berichten")
+    .select("*")
+    .order("aangemaakt_op",{ascending:false});
+
+  if(error) {
+    el.textContent=error.message;
+    return;
+  }
+
+  el.innerHTML=data.map(m=>`
+    <div class="item">
+      <strong>${safe(m.titel)}</strong>
+      <p>${safe(m.inhoud)}</p>
+      <p class="small">${m.actief?"Zichtbaar":"Verborgen"}</p>
+      <button onclick="editMessage('${m.id}')">Bewerken</button>
+      <button class="danger" onclick="deleteMessage('${m.id}')">Verwijderen</button>
+    </div>
+  `).join("") || "Nog geen berichten.";
+}
+
+function resetMessageForm() {
+  document.getElementById("messageForm").reset();
+  document.getElementById("messageId").value="";
+  document.getElementById("messageActive").checked=true;
+}
+
+async function editMessage(id) {
+  const {data,error}=await db
+    .from("berichten")
+    .select("*")
+    .eq("id",id)
+    .single();
+
+  if(error) {
+    notice(error.message,true);
+    return;
+  }
+
+  document.getElementById("messageId").value=data.id;
+  document.getElementById("messageTitle").value=data.titel;
+  document.getElementById("messageContent").value=data.inhoud;
+  document.getElementById("messageActive").checked=data.actief;
+
+  window.scrollTo(0,0);
+}
+
+document.getElementById("messageForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const id=document.getElementById("messageId").value;
+
+  const message={
+    titel:document.getElementById("messageTitle").value.trim(),
+    inhoud:document.getElementById("messageContent").value.trim(),
+    actief:document.getElementById("messageActive").checked
+  };
+
+  const result=id
+    ? await db.from("berichten").update(message).eq("id",id)
+    : await db.from("berichten").insert(message);
+
+  if(result.error) {
+    notice(result.error.message,true);
+    return;
+  }
+
+  notice("Bericht opgeslagen.");
+  resetMessageForm();
+  await loadMessages();
+});
+
+async function deleteMessage(id) {
+  if(!confirm("Wil je dit bericht verwijderen?")) return;
+
+  const {error}=await db
+    .from("berichten")
+    .delete()
+    .eq("id",id);
+
+  if(error) {
+    notice(error.message,true);
+    return;
+  }
+
+  notice("Bericht verwijderd.");
+  await loadMessages();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT") {
+    currentUser=null;
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+  }
+});
+
+checkAdmin();
+</script>
+</body>
+</html>
